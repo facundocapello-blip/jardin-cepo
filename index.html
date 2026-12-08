@@ -1,0 +1,1956 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F3EC" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Propuesta Interactiva de Paisajismo — Zona Norte</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B241D'/%3E%3Cpath d='M16 6c-5 4-8 8.5-8 13a8 8 0 0 0 16 0c0-4.5-3-9-8-13Z' fill='%2369A874'/%3E%3Cpath d='M16 11v13' stroke='%23F6F3EC' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --bg-grad: radial-gradient(circle at top right, #ebe5d8 0%, #f6f3ec 55%);
+      --surface: #fffdf9;
+      --surface-2: #efeae0;
+      --border: rgba(27, 36, 29, 0.12);
+      --border-strong: rgba(27, 36, 29, 0.24);
+      --text: #1b241d;
+      --muted: #525d53;
+      --accent: #8c5a32;
+      --accent-ink: #fffdf9;
+      --accent-soft: rgba(140, 90, 50, 0.12);
+      --green: #2d5e38;
+      --green-ink: #fffdf9;
+      --green-soft: rgba(45, 94, 56, 0.12);
+      --danger: #a6342e;
+      --danger-soft: rgba(166, 52, 46, 0.11);
+      --header-bg: rgba(246, 243, 236, 0.9);
+      --bar-bg: rgba(255, 253, 249, 0.95);
+      --shadow-sm: 0 2px 10px rgba(27, 36, 29, 0.06);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="night"] {
+      --bg: #131814;
+      --bg-grad: radial-gradient(circle at top right, #1f2921 0%, #131814 55%);
+      --surface: #1b211c;
+      --surface-2: #232b24;
+      --border: rgba(243, 240, 232, 0.11);
+      --border-strong: rgba(243, 240, 232, 0.22);
+      --text: #f3f0e8;
+      --muted: #b0b7ae;
+      --accent: #d4a96a;
+      --accent-ink: #131814;
+      --accent-soft: rgba(212, 169, 106, 0.16);
+      --green: #75b380;
+      --green-ink: #101610;
+      --green-soft: rgba(117, 179, 128, 0.16);
+      --danger: #e57a73;
+      --danger-soft: rgba(229, 122, 115, 0.16);
+      --header-bg: rgba(19, 24, 20, 0.88);
+      --bar-bg: rgba(27, 33, 28, 0.95);
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      transition: background-color 280ms ease, color 280ms ease;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 calc(104px + var(--safe-bottom));
+      background: var(--bg-grad);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.52;
+    }
+
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 0 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      transition: background-color 280ms ease, border-color 280ms ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: clamp(19px, 4.2vw, 24px);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 28px 0 8px;
+      scroll-margin-top: 88px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 5vw, 28px);
+      line-height: 1.2;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Tabs with live price */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 12px;
+      min-height: 74px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: all 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .tab-btn .tab-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .tab-btn .tab-tag {
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .tab-btn .tab-price {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .tab-btn.active .tab-name {
+      color: var(--accent);
+    }
+
+    /* Before / After Comparator */
+    .comparator-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .comparator-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      aspect-ratio: 738 / 995;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #141714;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+
+    .comp-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      display: block;
+    }
+
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #f3f0e8;
+      font-size: 14px;
+      background: #1b211c;
+    }
+
+    .comp-before-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 50% 0 0);
+      -webkit-clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+    }
+
+    .comp-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.94);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 10;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .comp-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(20, 24, 20, 0.92);
+      border: 2px solid #d4a96a;
+      color: #fffdf9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 12;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .comp-badge {
+      position: absolute;
+      top: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(20, 24, 20, 0.82);
+      color: #fffdf9;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      z-index: 11;
+      pointer-events: none;
+    }
+
+    .badge-before { left: 12px; }
+    .badge-after { right: 12px; color: #e7c68f; }
+
+    /* Interactive Price Pins */
+    .pins-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 220ms ease, visibility 220ms ease;
+    }
+
+    .pins-layer.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .pins-layer.dimmed {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      min-height: 40px;
+      border-radius: 999px;
+      background: rgba(20, 24, 20, 0.92);
+      border: 1.5px solid #d4a96a;
+      color: #fffdf9;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 160ms ease, background 160ms ease, opacity 160ms ease;
+    }
+
+    .pin::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+    }
+
+    .pin:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .pin-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #75b380;
+      flex-shrink: 0;
+    }
+
+    .pin.removed {
+      border-color: #e57a73;
+      background: rgba(44, 20, 20, 0.92);
+      opacity: 0.85;
+      text-decoration: line-through;
+    }
+
+    .pin.removed .pin-dot {
+      background: #e57a73;
+    }
+
+    .comp-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+
+    /* Comparator Controls */
+    .comp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1 1 150px;
+      max-width: 240px;
+      transition: all 160ms ease;
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .proposal-desc {
+      margin: 12px auto 0;
+      max-width: 600px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .landscape-note {
+      margin: 10px auto 0;
+      max-width: 600px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .landscape-note strong {
+      color: var(--accent);
+    }
+
+    /* Simulator Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 10px;
+    }
+
+    .sub-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .dims-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stepper-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stepper-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .step-val {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .metric-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-pill strong {
+      color: var(--text);
+    }
+
+    /* Quick Low-cost toggles */
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .toggle-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      min-height: 48px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 160ms ease;
+    }
+
+    .toggle-chip.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .toggle-meta {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .switch-pill {
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 180ms ease;
+    }
+
+    .switch-pill::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      transition: transform 180ms ease;
+    }
+
+    .toggle-chip.active .switch-pill {
+      background: var(--green);
+    }
+
+    .toggle-chip.active .switch-pill::after {
+      transform: translateX(16px);
+    }
+
+    /* Budget Items List grouped */
+    .budget-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .budget-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin: 0 0 8px;
+    }
+
+    .budget-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .budget-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: opacity 180ms ease;
+    }
+
+    .budget-item.removed {
+      opacity: 0.56;
+      border-style: dashed;
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .budget-item.removed .item-name {
+      text-decoration: line-through;
+    }
+
+    .item-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .item-price {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    .item-toggle-btn {
+      padding: 8px 12px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .budget-item.removed .item-toggle-btn {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .restore-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 6px 10px;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .empty-budget {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .summary-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .summary-total {
+      font-size: clamp(20px, 5vw, 26px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .disclaimer {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Plan & Plants Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .stage-item {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .stage-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stage-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+
+    .stage-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .plant-group {
+      margin-top: 12px;
+    }
+
+    .plant-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .plant-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plant-tag {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Closing WhatsApp Card */
+    .closing-card {
+      background: var(--surface);
+      border: 1.5px solid var(--green);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .closing-summary {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      line-height: 1.5;
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-whatsapp {
+      flex: 1 1 220px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--green);
+      color: var(--green-ink);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-copy {
+      flex: 0 1 auto;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--bar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 16px calc(10px + var(--safe-bottom));
+    }
+
+    .bottom-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bar-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .bar-total {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-cta {
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Pin Bottom Sheet Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 22px 22px 0 0;
+      padding: 16px 20px calc(24px + var(--safe-bottom));
+      transform: translateY(100%);
+      transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sheet-backdrop.open .sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-grabber {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 10px 0 18px;
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary-full {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-remove {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .btn-add {
+      background: var(--green);
+      color: var(--green-ink);
+    }
+
+    .btn-close-sheet {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      :root, html[data-theme="night"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #f5f5f5;
+        --text: #111111;
+        --muted: #444444;
+        --accent: #1b241d;
+        --green: #1f4b28;
+        --border: #cccccc;
+        --border-strong: #999999;
+      }
+      header, .tabs, .comp-controls, .comp-hint, .bottom-bar, .sheet-backdrop, .item-toggle-btn, .restore-btn, .closing-actions {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #111111;
+        padding-bottom: 0;
+      }
+      .card, .comparator-card, .budget-item, .stage-item, .closing-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Propuesta de Paisajismo</h1>
+        <div class="brand-sub">Estudio Zona Norte · Patio y jardín</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" id="btn-theme" type="button" aria-label="Cambiar entre vista diurna y nocturna">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="theme-label">Vista noche</span>
+        </button>
+        <button class="btn-ghost" type="button" onclick="window.print()" aria-label="Imprimir o guardar como PDF">
+          <span>PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- COMPARADOR -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Comparador Antes y Después</h2>
+        <p class="section-note">Elegí una propuesta y deslizá sobre la foto</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Seleccionar propuesta de diseño">
+        <button class="tab-btn active" data-prop="p1" role="tab" aria-selected="true" type="button">
+          <span class="tab-name">1 · Minimalista</span>
+          <span class="tab-tag">Más económica</span>
+          <span class="tab-price" id="tab-price-p1"></span>
+        </button>
+        <button class="tab-btn" data-prop="p2" role="tab" aria-selected="false" type="button">
+          <span class="tab-name">2 · Boho Med.</span>
+          <span class="tab-tag">Intermedia</span>
+          <span class="tab-price" id="tab-price-p2"></span>
+        </button>
+        <button class="tab-btn" data-prop="p3" role="tab" aria-selected="false" type="button">
+          <span class="tab-name">3 · Lounge</span>
+          <span class="tab-tag">Nocturna / Premium</span>
+          <span class="tab-price" id="tab-price-p3"></span>
+        </button>
+      </div>
+
+      <div class="comparator-card">
+        <div class="comparator-wrap" id="comparator" role="slider" tabindex="0" aria-label="Comparador Antes y Después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img id="img-after" class="comp-img" src="./img/propuesta-1.jpg" alt="Propuesta de diseño" onerror="this.nextElementSibling.style.display='flex'" />
+          <div class="img-fallback">No se pudo cargar la imagen de la propuesta. Verificá la carpeta <code>img/</code>.</div>
+          <div class="comp-before-layer" id="before-layer">
+            <img class="comp-img" src="./img/antes.jpg" alt="Estado actual del jardín" onerror="this.nextElementSibling.style.display='flex'" />
+            <div class="img-fallback">No se pudo cargar <code>img/antes.jpg</code>.</div>
+          </div>
+          <span class="comp-badge badge-before">Antes</span>
+          <span class="comp-badge badge-after" id="after-label">Minimalista</span>
+          <div class="comp-divider" id="divider"></div>
+          <div class="comp-handle" id="handle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-6px">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="pins-layer" id="pins-layer" inert></div>
+        </div>
+
+        <p class="comp-hint">Deslizá horizontalmente (o usá flechas ← →) para comparar</p>
+
+        <div class="comp-controls">
+          <button class="ctrl-btn" id="btn-autoplay" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            <span id="autoplay-label">Reproducir transición</span>
+          </button>
+          <button class="ctrl-btn" id="btn-pins" type="button" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Ver precios en foto</span>
+          </button>
+        </div>
+        <p class="proposal-desc" id="proposal-desc"></p>
+        <div class="landscape-note" id="landscape-note"></div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR -->
+    <section class="section" id="presupuesto">
+      <div class="section-head">
+        <h2 class="section-title">Simulador de Presupuesto</h2>
+        <p class="section-note">Valores orientativos Zona Norte (ARS)</p>
+      </div>
+
+      <div class="card">
+        <div class="sub-head">
+          <h3 class="sub-title">Medidas de tu patio</h3>
+        </div>
+        <div class="dims-grid">
+          <div class="stepper-box">
+            <span class="stepper-label">Ancho del patio</span>
+            <div class="stepper-row">
+              <button class="step-btn" data-dim="w" data-delta="-0.5" type="button" aria-label="Reducir ancho">−</button>
+              <span class="step-val" id="val-w">4.0 m</span>
+              <button class="step-btn" data-dim="w" data-delta="0.5" type="button" aria-label="Aumentar ancho">+</button>
+            </div>
+          </div>
+          <div class="stepper-box">
+            <span class="stepper-label">Largo / Fondo</span>
+            <div class="stepper-row">
+              <button class="step-btn" data-dim="l" data-delta="-0.5" type="button" aria-label="Reducir largo">−</button>
+              <span class="step-val" id="val-l">9.0 m</span>
+              <button class="step-btn" data-dim="l" data-delta="0.5" type="button" aria-label="Aumentar largo">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <span class="metric-pill">Superficie: <strong id="m-area">36 m²</strong></span>
+          <span class="metric-pill">Césped aprox.: <strong id="m-grass">28 m²</strong></span>
+          <span class="metric-pill">Medianeras: <strong id="m-walls">22 ml</strong></span>
+        </div>
+
+        <div class="sub-head">
+          <h3 class="sub-title">Recortes rápidos Low-Cost</h3>
+        </div>
+        <div class="toggles-grid">
+          <button class="toggle-chip" id="opt-2walls" type="button" role="switch" aria-checked="false">
+            <span>Cañas solo laterales (2 paredes)</span>
+            <span class="switch-pill" aria-hidden="true"></span>
+          </button>
+          <button class="toggle-chip" id="opt-noled" type="button" role="switch" aria-checked="false">
+            <span>
+              Sin tira LED perimetral
+              <span class="toggle-meta" id="noled-meta">Reduce tira LED en P1 y banco LED en P3</span>
+            </span>
+            <span class="switch-pill" aria-hidden="true"></span>
+          </button>
+          <button class="toggle-chip" id="opt-direct" type="button" role="switch" aria-checked="false">
+            <span>Compra directa productor (Pilar/Tigre)</span>
+            <span class="switch-pill" aria-hidden="true"></span>
+          </button>
+          <button class="toggle-chip" id="opt-diy" type="button" role="switch" aria-checked="false">
+            <span>Hacer parte por cuenta propia</span>
+            <span class="switch-pill" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="sub-head">
+          <h3 class="sub-title">Detalle por rubro</h3>
+          <button class="restore-btn" id="btn-restore" type="button" style="display:none;">Restaurar ítems</button>
+        </div>
+        <div class="budget-groups" id="budget-groups"></div>
+        <div class="empty-budget" id="empty-budget">No hay ítems activos. Volvé a incluir algún rubro o tocá "Restaurar ítems".</div>
+
+        <div class="summary-box">
+          <div>
+            <div class="summary-label" id="summary-title">Total estimado · Minimalista</div>
+            <div class="summary-total" id="summary-total">$0 – $0</div>
+          </div>
+          <span class="metric-pill" id="summary-count">0 ítems activos</span>
+        </div>
+        <p class="disclaimer">Precios de referencia en pesos argentinos. Se confirman con visita técnica y medición exacta; opcionalmente ejecutables por etapas.</p>
+      </div>
+    </section>
+
+    <!-- ETAPAS Y BOTANICA -->
+    <section class="section">
+      <div class="two-col">
+        <div class="card">
+          <h2 class="section-title" style="font-size:21px; margin-bottom:12px;">Plan de Ejecución en 4 Etapas</h2>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="stage-item">
+              <div class="stage-num">Etapa 1</div>
+              <div class="stage-title">Limpieza, poda de copa y nivelación</div>
+              <p class="stage-desc">Retiro de restos, poda de elevación del níspero (clave para que entre luz al césped), tierra negra y cañería eléctrica subterránea.</p>
+            </div>
+            <div class="stage-item">
+              <div class="stage-num">Etapa 2</div>
+              <div class="stage-title">Cañas de bambú y canteros</div>
+              <p class="stage-desc">Fijación de paneles de caña sobre medianeras, borduras de contención y plantación perimetral.</p>
+            </div>
+            <div class="stage-item">
+              <div class="stage-num">Etapa 3</div>
+              <div class="stage-title">Césped y solados</div>
+              <p class="stage-desc">Colocación de panes de Grama Bahiana y senderos/áridos o deck según la propuesta elegida.</p>
+            </div>
+            <div class="stage-item">
+              <div class="stage-num">Etapa 4</div>
+              <div class="stage-title">Iluminación y mobiliario</div>
+              <p class="stage-desc">Apliques cálidos, estacas hacia el árbol, banco o pérgola trasera y terminaciones.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="font-size:21px; margin-bottom:6px;">Paleta Botánica · Buenos Aires</h2>
+          <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">
+            Agrupadas por exposición real de luz en el patio para evitar plantas débiles bajo la copa del níspero.
+          </p>
+          <div class="plant-group">
+            <div class="plant-group-label">Césped y sombra densa (bajo árbol)</div>
+            <div class="plant-tags">
+              <span class="plant-tag">Grama Bahiana</span>
+              <span class="plant-tag">Helecho Serrucho</span>
+              <span class="plant-tag">Pasto Inglés</span>
+              <span class="plant-tag">Liriope Muscari</span>
+            </div>
+          </div>
+          <div class="plant-group">
+            <div class="plant-group-label">Canteros de semisombra (laterales)</div>
+            <div class="plant-tags">
+              <span class="plant-tag">Agapanto (blanco/azul)</span>
+              <span class="plant-tag">Hortensias (fondo)</span>
+              <span class="plant-tag">Dietes Bicolor</span>
+              <span class="plant-tag">Oreja de Elefante</span>
+              <span class="plant-tag">Salvia Guaranítica</span>
+            </div>
+          </div>
+          <div class="plant-group">
+            <div class="plant-group-label">Sectores con más sol / pared norte</div>
+            <div class="plant-tags">
+              <span class="plant-tag">Jazmín de Leche</span>
+              <span class="plant-tag">Pennisetum / Gramíneas</span>
+              <span class="plant-tag">Lavanda (solo pleno sol)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE WHATSAPP -->
+    <section class="section" id="enviar">
+      <div class="closing-card">
+        <h2 class="section-title" style="font-size:22px;">¿Te gustó esta combinación?</h2>
+        <div class="closing-summary" id="closing-summary"></div>
+        <div class="closing-actions">
+          <a class="btn-whatsapp" id="btn-whatsapp" href="#" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+            <span>Enviar elección por WhatsApp</span>
+          </a>
+          <button class="btn-copy" id="btn-copy" type="button">Copiar resumen</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div>
+        <div class="bar-meta" id="bar-meta">Propuesta 1 · 8 ítems activos</div>
+        <div class="bar-total" id="bar-total">$0 – $0</div>
+      </div>
+      <a href="#presupuesto" class="bar-cta" id="bar-cta">Ver detalle</a>
+    </div>
+  </div>
+
+  <!-- Pin Detail Bottom Sheet -->
+  <div class="sheet-backdrop" id="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <h3 id="sheet-title" style="font-size:20px;"></h3>
+      <div class="sheet-price" id="sheet-price"></div>
+      <p class="sheet-desc" id="sheet-desc"></p>
+      <div class="sheet-actions">
+        <button class="btn-primary-full" id="sheet-toggle" type="button"></button>
+        <button class="btn-close-sheet" id="sheet-close" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      prop: 'p1',
+      w: 4.0,
+      l: 9.0,
+      pos: 50,
+      autoplay: false,
+      showPins: false,
+      themeOverride: null,
+      opts: { twoWalls: false, noLed: false, direct: false, diy: false },
+      removed: { p1: new Set(), p2: new Set(), p3: new Set() },
+      activePinId: null,
+      lastFocusEl: null
+    };
+
+    const PROPOSALS = {
+      p1: {
+        name: 'Minimalista',
+        fullName: 'Propuesta 1 · Minimalista',
+        img: './img/propuesta-1.jpg',
+        desc: 'La opción más económica y fácil de mantener: cañas de bambú, césped nivelado, canteros lineales y luz cálida perimetral.',
+        note: 'Tip de exteriores: requiere poda de elevación de copa del níspero para que la Grama Bahiana no se ralee cerca del tronco.',
+        supportsNoLed: true,
+        items: [
+          { id: 'canas', group: 'verde', name: 'Cerco de caña bambú', desc: 'Paneles de caña tacuara 1,80–2m con fijación sobre medianeras.', pin: { x: 18, y: 54 }, calc: (m) => [m.walls * 41000, m.walls * 59000] },
+          { id: 'cesped', group: 'verde', name: 'Césped Grama Bahiana', desc: 'Panes de grama bahiana ideal para semisombra bajo el níspero.', pin: { x: 50, y: 78 }, calc: (m) => [m.grass * 7200, m.grass * 12100] },
+          { id: 'tierra', group: 'verde', name: 'Tierra negra y nivelación', desc: 'Relleno fértil, compost para canteros y mulch alrededor del árbol.', pin: { x: 52, y: 63 }, calc: (m) => [110000 * m.scale, 170000 * m.scale] },
+          { id: 'borduras', group: 'verde', name: 'Borduras de canteros', desc: 'Separadores lineales de césped/cantero en todo el perímetro lateral.', pin: { x: 84, y: 74 }, calc: (m) => [m.l * 2 * 4700, m.l * 2 * 6200] },
+          { id: 'plantas', group: 'verde', name: 'Plantas de sombra/semisombra', desc: 'Mix de 35–40 ejemplares (pasto inglés, agapantos, helechos y gramíneas).', pin: { x: 16, y: 72 }, calc: (m) => [180000 * m.scale, 300000 * m.scale] },
+          { id: 'luces', group: 'equip', name: 'Iluminación exterior LED', desc: '4 apliques bidireccionales negros, estacas al árbol y tira LED cálida IP65.', pin: { x: 86, y: 47 }, calc: (m) => m.noLed ? [95000, 150000] : [220000, 330000] },
+          { id: 'banco', group: 'equip', name: 'Banco de madera al fondo', desc: 'Banco minimalista de madera dura o hierro y madera (1,40 m).', pin: { x: 47, y: 53 }, calc: () => [150000, 250000] },
+          { id: 'mo', group: 'mo', name: 'Mano de obra Zona Norte', desc: 'Jardinería integral, poda de copa, colocación de cañas y electricista.', pin: null, calc: (m) => [600000 * m.moFactor, 1000000 * m.moFactor] }
+        ]
+      },
+      p2: {
+        name: 'Boho Mediterráneo',
+        fullName: 'Propuesta 2 · Boho Mediterráneo',
+        img: './img/propuesta-2.jpg',
+        desc: 'Calidez orgánica con piedra partida clara, sendero de lajas, cantero circular en pirca de piedra y pérgola relajada al fondo.',
+        note: 'Tip de exteriores: la grava resuelve la zona pelada del acceso; conviene usar bordura firme para evitar que hojas y nísperos caídos se mezclen con el césped.',
+        supportsNoLed: false,
+        items: [
+          { id: 'canas', group: 'verde', name: 'Cerco de caña + colgantes', desc: 'Paneles de bambú natural + macetas colgantes de fibra natural.', pin: { x: 17, y: 52 }, calc: (m) => [m.walls * 43000, m.walls * 62000] },
+          { id: 'pirca', group: 'verde', name: 'Cantero circular de piedra', desc: 'Pirca baja de piedra natural alrededor del níspero + flores de sombra.', pin: { x: 52, y: 71 }, calc: () => [260000, 390000] },
+          { id: 'grava', group: 'verde', name: 'Grava clara + pasos de laja', desc: 'Canto rodado/piedra clara sobre geotextil + lajas naturales.', pin: { x: 30, y: 80 }, calc: (m) => [320000 * m.scale, 490000 * m.scale] },
+          { id: 'cesped', group: 'verde', name: 'Paño parcial de césped', desc: 'Grama Bahiana en sector derecho y fondo para suavizar el recorrido.', pin: { x: 73, y: 79 }, calc: (m) => [m.grass * 4500, m.grass * 7800] },
+          { id: 'plantas', group: 'verde', name: 'Vegetación + macetas barro', desc: 'Hortensias, agapantos, helechos, salvias y trío de macetas de terracota.', pin: { x: 15, y: 74 }, calc: (m) => [280000 * m.scale, 440000 * m.scale] },
+          { id: 'guirnalda', group: 'equip', name: 'Guirnaldas cálidas exterior', desc: 'Guirnaldas IP65 con lámparas cálidas perimetrales y en pérgola.', pin: { x: 84, y: 46 }, calc: () => [140000, 220000] },
+          { id: 'pergola', group: 'equip', name: 'Pérgola rústica + living mimbre', desc: 'Pérgola de madera tratada al fondo + sillones de ratán/mimbre.', pin: { x: 48, y: 52 }, calc: () => [1450000, 2200000] },
+          { id: 'mo', group: 'mo', name: 'Mano de obra Zona Norte', desc: 'Armado de pérgola, albañilería liviana, paisajismo y electricidad.', pin: null, calc: (m) => [950000 * m.moFactor, 1500000 * m.moFactor] }
+        ]
+      },
+      p3: {
+        name: 'Lounge Nocturno',
+        fullName: 'Propuesta 3 · Lounge Nocturno',
+        img: './img/propuesta-3.jpg',
+        desc: 'Escenografía nocturna para reuniones: deck de madera, banco circular retroiluminado alrededor del árbol y lounge cubierto al fondo.',
+        note: 'Tip de exteriores: recomendada para patios de 4,0 m o más de ancho. Dejar luz libre alrededor del tronco para aireación y crecimiento del níspero.',
+        supportsNoLed: true,
+        items: [
+          { id: 'canas', group: 'verde', name: 'Cerco de caña bambú', desc: 'Revestimiento completo de cañas de bambú resaltado con luz rasante.', pin: { x: 16, y: 54 }, calc: (m) => [m.walls * 41000, m.walls * 59000] },
+          { id: 'deck', group: 'verde', name: 'Sendero de Deck WPC/Madera', desc: 'Pasarela lateral de deck sobre estructura nivelada + pasos al fondo.', pin: { x: 74, y: 78 }, calc: (m) => [620000 * m.scale, 950000 * m.scale] },
+          { id: 'cesped', group: 'verde', name: 'Césped Grama Bahiana', desc: 'Alfombra densa de grama bahiana nivelada en el sector izquierdo.', pin: { x: 32, y: 78 }, calc: (m) => [m.grass * 5800, m.grass * 9800] },
+          { id: 'plantas', group: 'verde', name: 'Canteros semitropicales', desc: 'Orejas de elefante, güembé, helechos y follaje frondoso perimetral.', pin: { x: 16, y: 71 }, calc: (m) => [290000 * m.scale, 460000 * m.scale] },
+          { id: 'banco_circ', group: 'equip', name: 'Banco circular en árbol', desc: 'Carpintería curva a medida en madera dura (con o sin tira LED oculta).', pin: { x: 52, y: 67 }, calc: (m) => m.noLed ? [460000, 700000] : [580000, 880000] },
+          { id: 'luces', group: 'equip', name: 'Iluminación escenográfica', desc: 'Guirnaldas tipo kermesse, apliques bidireccionales y estacas LED.', pin: { x: 85, y: 49 }, calc: (m) => m.noLed ? [290000, 440000] : [360000, 540000] },
+          { id: 'lounge', group: 'equip', name: 'Pérgola + sofá esquinero + fogón', desc: 'Deck trasero, pérgola estructurada, sillón L exterior y mesa fogonero.', pin: { x: 50, y: 51 }, calc: () => [2400000, 3600000] },
+          { id: 'mo', group: 'mo', name: 'Mano de obra integral', desc: 'Carpintería exterior, deck, instalación eléctrica estanca y paisajismo.', pin: null, calc: (m) => [1300000 * m.moFactor, 1950000 * m.moFactor] }
+        ]
+      }
+    };
+
+    const GROUP_LABELS = {
+      verde: 'Obra verde y suelo',
+      equip: 'Equipamiento e iluminación',
+      mo: 'Mano de obra'
+    };
+
+    function formatMoney(n) {
+      const rounded = Math.round(n / 5000) * 5000;
+      return '$' + rounded.toLocaleString('es-AR');
+    }
+
+    function formatMillions(n) {
+      return '$' + (n / 1000000).toFixed(1).replace('.', ',') + 'M';
+    }
+
+    function getMetrics() {
+      const area = state.w * state.l;
+      const grass = Math.max(8, Math.round(area * 0.78));
+      const walls = state.opts.twoWalls ? (state.l * 2) : (state.l * 2 + state.w);
+      const scale = Math.max(0.55, area / 36);
+      const directFactor = state.opts.direct ? 0.86 : 1.0;
+      const moFactor = state.opts.diy ? 0.45 : 1.0;
+      return { area, grass, walls, scale, directFactor, moFactor, l: state.l, w: state.w, noLed: state.opts.noLed };
+    }
+
+    function calcItemRange(item, m) {
+      let [min, max] = item.calc(m);
+      if (item.id !== 'mo') {
+        min *= m.directFactor;
+        max *= m.directFactor;
+      }
+      return [min, max];
+    }
+
+    function calcProposalTotals(propKey, m) {
+      const prop = PROPOSALS[propKey];
+      const removedSet = state.removed[propKey];
+      let min = 0, max = 0, count = 0;
+      prop.items.forEach(item => {
+        if (removedSet.has(item.id)) return;
+        const [iMin, iMax] = calcItemRange(item, m);
+        min += iMin;
+        max += iMax;
+        count++;
+      });
+      return { min, max, count };
+    }
+
+    /* Theme management (Auto night on P3 unless overridden) */
+    const btnTheme = document.getElementById('btn-theme');
+    const themeLabel = document.getElementById('theme-label');
+    const metaTheme = document.getElementById('meta-theme-color');
+
+    function applyTheme() {
+      const isNight = state.themeOverride !== null ? state.themeOverride === 'night' : true;
+      document.documentElement.setAttribute('data-theme', isNight ? 'night' : 'day');
+      themeLabel.textContent = isNight ? 'Vista día' : 'Vista noche';
+      metaTheme.setAttribute('content', isNight ? '#131814' : '#F6F3EC');
+    }
+
+    btnTheme.addEventListener('click', () => {
+      const currentlyNight = document.documentElement.getAttribute('data-theme') === 'night';
+      state.themeOverride = currentlyNight ? 'day' : 'night';
+      applyTheme();
+    });
+
+    /* URL State persistence */
+    function loadFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const p = params.get('p');
+      if (p && PROPOSALS[p]) state.prop = p;
+      const w = parseFloat(params.get('w'));
+      if (!isNaN(w)) state.w = Math.max(2.5, Math.min(12, +w.toFixed(1)));
+      const l = parseFloat(params.get('l'));
+      if (!isNaN(l)) state.l = Math.max(4.0, Math.min(20, +l.toFixed(1)));
+      const opts = (params.get('opts') || '').split(',');
+      state.opts.twoWalls = opts.includes('2w');
+      state.opts.noLed = opts.includes('nl');
+      state.opts.direct = opts.includes('dir');
+      state.opts.diy = opts.includes('diy');
+      const rm = (params.get('rm') || '').split(',').filter(Boolean);
+      rm.forEach(id => state.removed[state.prop].add(id));
+    }
+
+    function syncURL() {
+      try {
+        const params = new URLSearchParams();
+        params.set('p', state.prop);
+        params.set('w', state.w.toFixed(1));
+        params.set('l', state.l.toFixed(1));
+        const activeOpts = [];
+        if (state.opts.twoWalls) activeOpts.push('2w');
+        if (state.opts.noLed) activeOpts.push('nl');
+        if (state.opts.direct) activeOpts.push('dir');
+        if (state.opts.diy) activeOpts.push('diy');
+        if (activeOpts.length) params.set('opts', activeOpts.join(','));
+        const rm = Array.from(state.removed[state.prop]);
+        if (rm.length) params.set('rm', rm.join(','));
+        history.replaceState(null, '', '?' + params.toString());
+      } catch (_) {}
+    }
+
+    /* Comparator slider + keyboard */
+    const compEl = document.getElementById('comparator');
+    const beforeLayer = document.getElementById('before-layer');
+    const dividerEl = document.getElementById('divider');
+    const handleEl = document.getElementById('handle');
+    const pinsLayer = document.getElementById('pins-layer');
+    let dragging = false;
+    let rafId = null;
+
+    function setPos(pct) {
+      state.pos = Math.max(0, Math.min(100, pct));
+      const rightClip = 100 - state.pos;
+      beforeLayer.style.clipPath = `inset(0 ${rightClip}% 0 0)`;
+      beforeLayer.style.webkitClipPath = `inset(0 ${rightClip}% 0 0)`;
+      dividerEl.style.left = state.pos + '%';
+      handleEl.style.left = state.pos + '%';
+      compEl.setAttribute('aria-valuenow', Math.round(state.pos));
+      if (state.showPins) {
+        pinsLayer.classList.toggle('dimmed', state.pos > 55);
+      }
+    }
+
+    function updatePosFromClientX(clientX) {
+      const rect = compEl.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setPos(pct);
+    }
+
+    compEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.pin')) return;
+      stopAutoplay();
+      dragging = true;
+      compEl.setPointerCapture(e.pointerId);
+      updatePosFromClientX(e.clientX);
+    });
+
+    compEl.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      updatePosFromClientX(e.clientX);
+    });
+
+    compEl.addEventListener('pointerup', () => { dragging = false; });
+    compEl.addEventListener('pointercancel', () => { dragging = false; });
+
+    compEl.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 10 : 4;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopAutoplay(); setPos(state.pos - step); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopAutoplay(); setPos(state.pos + step); }
+    });
+
+    /* Autoplay */
+    const btnAutoplay = document.getElementById('btn-autoplay');
+    const autoplayLabel = document.getElementById('autoplay-label');
+    let animStart = null;
+
+    function stopAutoplay() {
+      state.autoplay = false;
+      btnAutoplay.classList.remove('active');
+      autoplayLabel.textContent = 'Reproducir transición';
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    function tickAutoplay(ts) {
+      if (!state.autoplay) return;
+      if (!animStart) animStart = ts;
+      const elapsed = (ts - animStart) / 1000;
+      const pct = 50 + 42 * Math.sin(elapsed * 1.15);
+      setPos(pct);
+      rafId = requestAnimationFrame(tickAutoplay);
+    }
+
+    btnAutoplay.addEventListener('click', () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setPos(state.pos > 50 ? 10 : 90);
+        return;
+      }
+      if (state.autoplay) {
+        stopAutoplay();
+      } else {
+        state.autoplay = true;
+        animStart = null;
+        btnAutoplay.classList.add('active');
+        autoplayLabel.textContent = 'Pausar transición';
+        rafId = requestAnimationFrame(tickAutoplay);
+      }
+    });
+
+    /* Pins toggle */
+    const btnPins = document.getElementById('btn-pins');
+
+    btnPins.addEventListener('click', () => {
+      state.showPins = !state.showPins;
+      btnPins.classList.toggle('active', state.showPins);
+      btnPins.setAttribute('aria-pressed', String(state.showPins));
+      pinsLayer.classList.toggle('visible', state.showPins);
+      pinsLayer.inert = !state.showPins;
+      if (state.showPins) {
+        stopAutoplay();
+        setPos(8);
+        pinsLayer.classList.remove('dimmed');
+      }
+    });
+
+    /* Bottom Sheet */
+    const sheetBackdrop = document.getElementById('sheet-backdrop');
+    const sheetTitle = document.getElementById('sheet-title');
+    const sheetPrice = document.getElementById('sheet-price');
+    const sheetDesc = document.getElementById('sheet-desc');
+    const sheetToggle = document.getElementById('sheet-toggle');
+    const sheetClose = document.getElementById('sheet-close');
+
+    function openSheet(itemId, triggerEl) {
+      state.activePinId = itemId;
+      state.lastFocusEl = triggerEl || document.activeElement;
+      const prop = PROPOSALS[state.prop];
+      const item = prop.items.find(i => i.id === itemId);
+      if (!item) return;
+      const m = getMetrics();
+      const [min, max] = calcItemRange(item, m);
+      const isRemoved = state.removed[state.prop].has(itemId);
+
+      sheetTitle.textContent = item.name;
+      sheetPrice.textContent = `${formatMoney(min)} – ${formatMoney(max)}`;
+      sheetDesc.textContent = item.desc;
+      sheetToggle.className = 'btn-primary-full ' + (isRemoved ? 'btn-add' : 'btn-remove');
+      sheetToggle.textContent = isRemoved ? '+ Volver a incluir en presupuesto' : 'Quitar del presupuesto';
+      sheetBackdrop.classList.add('open');
+      sheetClose.focus();
+    }
+
+    function closeSheet() {
+      sheetBackdrop.classList.remove('open');
+      state.activePinId = null;
+      if (state.lastFocusEl && typeof state.lastFocusEl.focus === 'function') {
+        state.lastFocusEl.focus();
+      }
+    }
+
+    sheetClose.addEventListener('click', closeSheet);
+    sheetBackdrop.addEventListener('click', (e) => {
+      if (e.target === sheetBackdrop) closeSheet();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sheetBackdrop.classList.contains('open')) closeSheet();
+    });
+
+    sheetToggle.addEventListener('click', () => {
+      if (!state.activePinId) return;
+      toggleItem(state.activePinId);
+      closeSheet();
+    });
+
+    function toggleItem(itemId) {
+      const set = state.removed[state.prop];
+      if (set.has(itemId)) set.delete(itemId);
+      else set.add(itemId);
+      render();
+    }
+
+    /* Tabs */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.prop = btn.dataset.prop;
+        state.themeOverride = null;
+        applyTheme();
+        render();
+      });
+    });
+
+    /* Dimension Steppers */
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dim = btn.dataset.dim;
+        const delta = parseFloat(btn.dataset.delta);
+        if (dim === 'w') state.w = Math.max(2.5, Math.min(12, +(state.w + delta).toFixed(1)));
+        if (dim === 'l') state.l = Math.max(4.0, Math.min(20, +(state.l + delta).toFixed(1)));
+        render();
+      });
+    });
+
+    /* Quick Low-Cost Toggles */
+    const optMap = [
+      ['opt-2walls', 'twoWalls'],
+      ['opt-noled', 'noLed'],
+      ['opt-direct', 'direct'],
+      ['opt-diy', 'diy']
+    ];
+    optMap.forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', () => {
+        if (el.disabled) return;
+        state.opts[key] = !state.opts[key];
+        render();
+      });
+    });
+
+    /* Restore all items */
+    document.getElementById('btn-restore').addEventListener('click', () => {
+      state.removed[state.prop].clear();
+      render();
+    });
+
+    /* Copy summary */
+    const btnCopy = document.getElementById('btn-copy');
+    btnCopy.addEventListener('click', async () => {
+      const text = buildShareText();
+      try {
+        await navigator.clipboard.writeText(text);
+        btnCopy.textContent = '¡Copiado!';
+        setTimeout(() => { btnCopy.textContent = 'Copiar resumen'; }, 2000);
+      } catch (_) {
+        btnCopy.textContent = 'Usá WhatsApp';
+      }
+    });
+
+    /* Sticky bar smart CTA */
+    const barCta = document.getElementById('bar-cta');
+    const presEl = document.getElementById('presupuesto');
+    window.addEventListener('scroll', () => {
+      const rect = presEl.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.45) {
+        barCta.href = '#enviar';
+        barCta.textContent = 'Enviar por WhatsApp';
+      } else {
+        barCta.href = '#presupuesto';
+        barCta.textContent = 'Ver detalle';
+      }
+    }, { passive: true });
+
+    let latestShareText = '';
+    function buildShareText() { return latestShareText; }
+
+    function render() {
+      const prop = PROPOSALS[state.prop];
+      const m = getMetrics();
+      const removedSet = state.removed[state.prop];
+
+      // Sync tab active states + live price ranges
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const key = b.dataset.prop;
+        const act = key === state.prop;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-selected', String(act));
+        const t = calcProposalTotals(key, m);
+        document.getElementById('tab-price-' + key).textContent = t.count === 0 ? '$0' : `${formatMillions(t.min)} – ${formatMillions(t.max)}`;
+      });
+
+      // Sync toggles
+      optMap.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (key === 'noLed') {
+          el.disabled = !prop.supportsNoLed;
+          document.getElementById('noled-meta').textContent = prop.supportsNoLed
+            ? 'Reduce tira LED en P1 y banco LED en P3'
+            : 'No aplica en Boho Med. (usa guirnaldas)';
+        }
+        const active = !el.disabled && state.opts[key];
+        el.classList.toggle('active', active);
+        el.setAttribute('aria-checked', String(active));
+      });
+
+      document.getElementById('img-after').src = prop.img;
+      document.getElementById('after-label').textContent = prop.name;
+      document.getElementById('proposal-desc').textContent = prop.desc;
+      document.getElementById('landscape-note').innerHTML = `<strong>Paisajismo:</strong> ${prop.note.replace('Tip de exteriores: ', '')}`;
+
+      document.getElementById('val-w').textContent = state.w.toFixed(1) + ' m';
+      document.getElementById('val-l').textContent = state.l.toFixed(1) + ' m';
+      document.getElementById('m-area').textContent = Math.round(m.area) + ' m²';
+      document.getElementById('m-grass').textContent = m.grass + ' m²';
+      document.getElementById('m-walls').textContent = Math.round(m.walls) + ' ml';
+
+      let totalMin = 0, totalMax = 0, activeCount = 0;
+
+      // Render Pins
+      pinsLayer.innerHTML = '';
+
+      // Render Grouped Budget List
+      const groupsEl = document.getElementById('budget-groups');
+      groupsEl.innerHTML = '';
+
+      const grouped = { verde: [], equip: [], mo: [] };
+
+      prop.items.forEach(item => {
+        const [min, max] = calcItemRange(item, m);
+        const isRemoved = removedSet.has(item.id);
+        if (!isRemoved) {
+          totalMin += min;
+          totalMax += max;
+          activeCount++;
+        }
+
+        if (item.pin) {
+          const pin = document.createElement('button');
+          pin.type = 'button';
+          pin.className = 'pin' + (isRemoved ? ' removed' : '');
+          pin.style.left = item.pin.x + '%';
+          pin.style.top = item.pin.y + '%';
+          const shortK = Math.round(min / 1000) + 'k';
+          pin.innerHTML = `<span class="pin-dot"></span><span>${shortK}+</span>`;
+          pin.setAttribute('aria-label', `${item.name}: ${formatMoney(min)}`);
+          pin.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openSheet(item.id, pin);
+          });
+          pinsLayer.appendChild(pin);
+        }
+
+        const row = document.createElement('div');
+        row.className = 'budget-item' + (isRemoved ? ' removed' : '');
+        row.innerHTML = `
+          <div class="item-info">
+            <span class="item-name">${item.name}</span>
+            <span class="item-sub">${item.desc}</span>
+          </div>
+          <div class="item-right">
+            <span class="item-price">${formatMoney(min)} – ${formatMoney(max)}</span>
+            <button class="item-toggle-btn" type="button">${isRemoved ? '+ Incluir' : 'Quitar'}</button>
+          </div>
+        `;
+        row.querySelector('.item-toggle-btn').addEventListener('click', () => toggleItem(item.id));
+        grouped[item.group].push(row);
+      });
+
+      Object.keys(GROUP_LABELS).forEach(gKey => {
+        if (!grouped[gKey].length) return;
+        const wrap = document.createElement('div');
+        const title = document.createElement('h4');
+        title.className = 'budget-group-title';
+        title.textContent = GROUP_LABELS[gKey];
+        const list = document.createElement('div');
+        list.className = 'budget-list';
+        grouped[gKey].forEach(r => list.appendChild(r));
+        wrap.appendChild(title);
+        wrap.appendChild(list);
+        groupsEl.appendChild(wrap);
+      });
+
+      document.getElementById('btn-restore').style.display = removedSet.size > 0 ? 'inline-block' : 'none';
+      document.getElementById('empty-budget').style.display = activeCount === 0 ? 'block' : 'none';
+
+      const totalStr = activeCount === 0 ? '$0' : `${formatMoney(totalMin)} – ${formatMoney(totalMax)}`;
+      document.getElementById('summary-title').textContent = `Total estimado · ${prop.name}`;
+      document.getElementById('summary-total').textContent = totalStr;
+      document.getElementById('summary-count').textContent = `${activeCount} ítems activos`;
+      document.getElementById('bar-meta').textContent = `${prop.fullName} · ${activeCount} ítems`;
+      document.getElementById('bar-total').textContent = totalStr;
+
+      // Update closing WhatsApp summary
+      const activeCuts = [];
+      if (state.opts.twoWalls) activeCuts.push('Cañas 2 paredes');
+      if (state.opts.noLed && prop.supportsNoLed) activeCuts.push('Sin tira LED');
+      if (state.opts.direct) activeCuts.push('Compra directa Pilar/Tigre');
+      if (state.opts.diy) activeCuts.push('Parte por cuenta propia');
+      const cutsText = activeCuts.length ? activeCuts.join(', ') : 'Sin recortes adicionales';
+      const removedNames = prop.items.filter(i => removedSet.has(i.id)).map(i => i.name);
+
+      document.getElementById('closing-summary').innerHTML =
+        `<strong>${prop.fullName}</strong> · Patio ${state.w.toFixed(1)} × ${state.l.toFixed(1)} m (${Math.round(m.area)} m²)<br>` +
+        `Recortes: ${cutsText}<br>` +
+        (removedNames.length ? `Quitados: ${removedNames.join(', ')}<br>` : '') +
+        `Estimado: <strong>${totalStr}</strong>`;
+
+      latestShareText =
+        `Hola! Estuve viendo la propuesta de jardín:\n` +
+        `• Opción: ${prop.fullName}\n` +
+        `• Medidas: ${state.w.toFixed(1)} m × ${state.l.toFixed(1)} m (${Math.round(m.area)} m²)\n` +
+        `• Recortes: ${cutsText}\n` +
+        (removedNames.length ? `• Quitados: ${removedNames.join(', ')}\n` : '') +
+        `• Estimado: ${totalStr} (${activeCount} ítems)`;
+
+      document.getElementById('btn-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(latestShareText);
+      syncURL();
+    }
+
+    loadFromURL();
+    applyTheme();
+    setPos(50);
+    render();
+  </script>
+</body>
+</html>
+
+
